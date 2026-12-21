@@ -1,0 +1,28 @@
+# Manzil: API + web app. `docker compose up --build`, then open http://localhost:3000
+services:
+  api:
+    build: ./backend
+    environment:
+      MANZIL_SECRET_KEY: ${MANZIL_SECRET_KEY:-change-me-to-a-long-random-string-before-deploying}
+      MANZIL_CORS_ORIGINS: '["http://localhost:3000"]'
+      MANZIL_SEED_DEMO_DATA: "true"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - manzil-data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+volumes:
+  manzil-data:

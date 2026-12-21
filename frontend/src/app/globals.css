@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-latin), var(--font-display-arabic), ui-serif, Georgia, serif;
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe6fe;
+  --color-brand-200: #bfd3fe;
+  --color-brand-300: #93b4fd;
+  --color-brand-400: #608bfa;
+  --color-brand-500: #3b65f5;
+  --color-brand-600: #2547ea;
+  --color-brand-700: #1d35d7;
+  --color-brand-800: #1e2eae;
+  --color-brand-900: #1e2d89;
+  --color-brand-950: #0f1640;
+  --color-gold-300: #f2d48a;
+  --color-gold-400: #e9bf5c;
+  --color-gold-500: #d9a33a;
+  --color-gold-600: #b9822a;
+  --radius-4xl: 2rem;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.14);
+  --shadow-lift: 0 24px 48px -24px rgb(15 22 64 / 0.35);
+  --shadow-glow: 0 10px 40px -10px rgb(37 71 234 / 0.5);
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-pop: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to { background-position: 400px 0; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f2f8;
+  --border: #e4e7f0;
+  --text: #0f1640;
+  --muted: #5f6787;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #070b1d;
+  --surface: #0e142c;
+  --surface-2: #151d3c;
+  --border: #222c52;
+  --text: #e8ecff;
+  --muted: #98a2c9;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--text); }
+::selection { background: rgb(37 71 234 / 0.22); }
+
+.glass {
+  background: color-mix(in oklab, var(--surface) 74%, transparent);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0, color-mix(in oklab, var(--surface-2) 60%, white) 80px, var(--surface-2) 160px);
+  background-size: 800px 100%;
+  animation: var(--animate-shimmer);
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(60% 80% at 85% 10%, rgb(59 101 245 / 0.55), transparent 60%),
+    radial-gradient(50% 60% at 10% 90%, rgb(217 163 58 / 0.35), transparent 60%),
+    linear-gradient(160deg, #0f1640 0%, #131c4f 45%, #0a0f2c 100%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-thin { scrollbar-width: thin; }
+
+/* Leaflet in dark mode and RTL */
+.leaflet-container { font-family: inherit; background: var(--surface-2); border-radius: inherit; }
+.dark .leaflet-tile-pane { filter: brightness(0.72) invert(1) contrast(0.9) hue-rotate(200deg) saturate(0.35); }
+.leaflet-container .leaflet-control-attribution { font-size: 10px; background: color-mix(in oklab, var(--surface) 80%, transparent); color: var(--muted); }
+.leaflet-container .leaflet-control-attribution a { color: var(--muted); }
+.price-pin { background: none; border: none; }
+.price-pin span {
+  display: inline-block; transform: translate(-50%, -100%); white-space: nowrap;
+  padding: 4px 9px; border-radius: 999px; font: 700 11px/1.2 var(--font-inter), sans-serif;
+  background: #ffffff; color: #0f1640; box-shadow: 0 6px 16px -6px rgb(15 22 64 / 0.5); border: 1px solid #e4e7f0;
+  transition: transform 0.15s, background 0.15s;
+}
+.price-pin.active span, .price-pin:hover span { background: #2547ea; color: white; border-color: #2547ea; transform: translate(-50%, -100%) scale(1.08); }
+.price-pin.below span { box-shadow: 0 0 0 2px #10b981, 0 6px 16px -6px rgb(15 22 64 / 0.5); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--surface); color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
