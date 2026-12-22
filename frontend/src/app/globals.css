@@ -3,6 +3,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --font-inter: "Inter Variable";
+  --font-arabic: "IBM Plex Sans Arabic";
+  --font-display-latin: "Playfair Display Variable";
+  --font-display-arabic: "Noto Kufi Arabic Variable";
+}
+
 @theme {
   --font-sans: var(--font-inter), var(--font-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-latin), var(--font-display-arabic), ui-serif, Georgia, serif;
