@@ -15,6 +15,8 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
+### [▶ Open the live demo · جرّب النسخة الحية](https://whispervoidxai.github.io/manzil-real-estate/)
+
 [English](#overview) · [العربية](#نظرة-عامة)
 
 <img src="docs/screenshots/home.jpg" alt="Manzil home page with natural-language search and a live AI estimate" width="900" />
@@ -24,6 +26,8 @@
 ---
 
 ## Overview
+
+**[Try it live](https://whispervoidxai.github.io/manzil-real-estate/)**: the whole system, server included, runs in your browser ([how it works](demo/README.md)). The first visit downloads about 17 MB. Pick a demo account on the sign-in page. The data is made up, and your changes stay on your device.
 
 Manzil has two sides. The **public marketplace** lets anyone search Amman's listings in plain language and see what each property is really worth. The **workspace** is where agents, owners and admins run the business: the sales pipeline, leases and rent collection, maintenance with SLA timers, and an audit log. Tenants get their own portal to pay rent and report problems.
 
@@ -192,6 +196,8 @@ The backend tests cover authentication and roles, data scoping between users, th
 ---
 
 ## نظرة عامة
+
+**[جرّبه مباشرة](https://whispervoidxai.github.io/manzil-real-estate/)**: النظام كاملًا، ومعه الخادم، يعمل داخل متصفحك ([كيف يعمل](demo/README.md)). أول زيارة تُنزّل نحو 17 ميغابايت. اختر حسابًا تجريبيًا من صفحة الدخول. البيانات خيالية، وتغييراتك تبقى على جهازك.
 
 **منزل** منصة عقارية متكاملة لمدينة عمّان، وفيها جانبان:
 

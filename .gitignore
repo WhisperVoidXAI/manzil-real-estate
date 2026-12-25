@@ -27,3 +27,6 @@ next-env.d.ts
 .idea/
 .DS_Store
 Thumbs.db
+
+# Built by demo/build.py
+frontend/public/demo/backend.*

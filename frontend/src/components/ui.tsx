@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { AlertTriangle, Loader2 } from "lucide-react";
 import { forwardRef } from "react";
+import { createPortal } from "react-dom";
 import { cn, initials } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost" | "accent" | "danger";
@@ -173,7 +174,8 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 
 export function Modal({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode; wide?: boolean }) {
   if (!open) return null;
-  return (
+  // Rendered in <body>: an animated ancestor would otherwise become the box that "fixed" is measured from.
+  return createPortal(
     <div className="fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-sm" onClick={onClose} />
       <div className={cn("relative max-h-[90vh] w-full animate-pop overflow-y-auto rounded-3xl border border-line bg-surface p-6 shadow-lift", wide ? "max-w-3xl" : "max-w-lg")}>
@@ -183,13 +185,15 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
         </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
 export function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
   if (!open) return null;
-  return (
+  // Rendered in <body>: an animated ancestor would otherwise become the box that "fixed" is measured from.
+  return createPortal(
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={title}>
       <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm" onClick={onClose} />
       <aside className="absolute inset-y-0 end-0 flex w-full max-w-xl animate-fade-up flex-col border-s border-line bg-surface shadow-lift">
@@ -199,7 +203,8 @@ export function Drawer({ open, onClose, title, children }: { open: boolean; onCl
         </div>
         <div className="flex-1 overflow-y-auto p-6">{children}</div>
       </aside>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

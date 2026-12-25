@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LayoutDashboard, Menu, X } from "lucide-react";
+import { usePagePath } from "@/lib/path";
 import { useAuth, useLocale } from "@/lib/providers";
 import type { DictKey } from "@/lib/i18n-dict";
 import { cn } from "@/lib/utils";
@@ -21,7 +21,7 @@ const LINKS: { href: string; label: DictKey }[] = [
 export function SiteHeader({ overlay }: { overlay?: boolean }) {
   const { t } = useLocale();
   const { user } = useAuth();
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 

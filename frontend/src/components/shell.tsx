@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   Bell, Building2, Calculator, CheckCheck, ExternalLink, Heart, Home, KanbanSquare, KeyRound, LayoutDashboard, LogOut,
   Menu, ScrollText, Search, ShieldCheck, Sparkles, Wrench, X,
 } from "lucide-react";
+import { usePagePath } from "@/lib/path";
 import { useAuth, useLive, useLocale } from "@/lib/providers";
 import type { DictKey } from "@/lib/i18n-dict";
 import type { Role } from "@/lib/types";
@@ -88,7 +89,7 @@ function NotificationBell() {
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, ready, logout } = useAuth();
   const { t } = useLocale();
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");

@@ -1,5 +1,5 @@
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
-export const WS_URL = API_URL.replace(/^http/, "ws");
+import { apiFetch, currentPath, goTo } from "./demo";
+
 const TOKEN_KEY = "manzil.token";
 
 export class ApiError extends Error {
@@ -43,13 +43,13 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
   }
   let response: Response;
   try {
-    response = await fetch(`${API_URL}${path}`, { ...init, headers, body });
+    response = await apiFetch(path, { ...init, headers, body });
   } catch {
     throw new ApiError(0, "Cannot reach the server. Is the API running?");
   }
   if (response.status === 401 && token) {
     tokenStore.clear();
-    if (typeof window !== "undefined" && window.location.pathname.startsWith("/app")) window.location.href = "/login";
+    if (typeof window !== "undefined" && currentPath().startsWith("/app")) goTo("/login");
   }
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
@@ -62,7 +62,7 @@ export async function api<T>(path: string, init: RequestInit & { json?: unknown 
 /** Download an authenticated file (e.g. the rent-roll CSV). */
 export async function download(path: string, filename: string): Promise<void> {
   const token = tokenStore.get();
-  const response = await fetch(`${API_URL}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  const response = await apiFetch(path, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
   if (!response.ok) throw new ApiError(response.status, "Download failed");
   const url = URL.createObjectURL(await response.blob());
   const a = Object.assign(document.createElement("a"), { href: url, download: filename });

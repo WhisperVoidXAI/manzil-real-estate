@@ -7,13 +7,14 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "@fontsource-variable/playfair-display/wght.css";
 import "@fontsource-variable/noto-kufi-arabic/wght.css";
 import { Providers } from "@/lib/providers";
+import { DemoGate } from "@/components/demo";
 import { Toasts } from "@/components/toasts";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Manzil — AI real-estate marketplace & property management", template: "%s · Manzil" },
   description: "Search homes in plain Arabic or English, get instant AI valuations, and run your rental portfolio: leases, rent collection, maintenance and a sales pipeline.",
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/favicon.svg` },
 };
 
 export const viewport: Viewport = {
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           {children}
           <Toasts />
+          <DemoGate />
         </Providers>
       </body>
     </html>

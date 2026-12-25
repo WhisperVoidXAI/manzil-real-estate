@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Bath, BedDouble, Building2, Heart, MapPin, Maximize2, Sparkles, TrendingDown, TrendingUp } from "lucide-react";
 import { api } from "@/lib/api";
+import { goTo } from "@/lib/demo";
 import { districtName } from "@/lib/geo";
 import type { DictKey } from "@/lib/i18n-dict";
 import { useAuth, useLocale } from "@/lib/providers";
@@ -43,7 +44,7 @@ export function FavoriteButton({ id, initial, className }: { id: number; initial
     e.preventDefault();
     e.stopPropagation();
     if (!user) {
-      window.location.href = "/login";
+      goTo("/login");
       return;
     }
     setOn(!on);
